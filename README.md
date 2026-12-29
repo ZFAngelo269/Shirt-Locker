@@ -1,25 +1,91 @@
-# Football Shirt Database (Laravel 11+ API + React/Vite)
+# Shirt Locker
 
-## 1. Backend
-```bash
-composer create-project laravel/laravel shirt-api
-cd shirt-api
-php artisan install:api
-# copy everything inside ./backend of this project into shirt-api (merge folders, overwrite routes/api.php)
-php artisan migrate
-php artisan storage:link
-php artisan serve          # http://127.0.0.1:8000
-```
+A personal football shirt collection manager built with Laravel (API) and React (Vite).
 
-## 2. Frontend
+## Features
+
+* **Collection:** add, edit and delete shirts with photos, search and filter them, sort them, and mark favorites
+* **Shirt details:** team, brand, season, size, type, sleeve length, color, competition, tournament and audience
+* **Calendar:** plan which shirt to wear each day, with a warning when a shirt repeats too soon
+* **Randomizer:** pick a random shirt, with the option to exclude some
+* **Analytics:** charts of your collection, wear counts, last worn dates and data export
+* **Settings:** set the repeat-warning period and manage custom colors
+
+## Tech stack
+
+Laravel 13, PHP 8.3+, React, Vite, Recharts, SQLite or MySQL
+
+## Requirements
+
+* PHP 8.3 or newer
+* Composer
+* Node.js 20.19+ or 22.12+
+* SQLite (default) or MySQL
+
+## Installation
+
 ```bash
-cd frontend
+git clone https://github.com/ZFAngelo269/Shirt-Locker.git
+cd Shirt-Locker
+composer install
 npm install
-npm run dev                # http://localhost:5173
+cp .env.example .env
+php artisan key:generate
 ```
-Vite proxies `/api` and `/storage` to Laravel, so no CORS setup is needed in development.
 
-## Notes
-- Dropdown choices (sizes, types, sleeves, colors) live in `config/shirt.php`. The form, the filters and the validation all read from it, so edit that one file to change them.
-- Images are stored in `storage/app/public/shirts`.
-- There is no login. Add Laravel Sanctum before exposing this publicly.
+On Windows Command Prompt, use `copy` instead of `cp`.
+
+### Database
+
+SQLite works with no extra settings. To use MySQL, create a database (for example `footy`) and set this in `.env`:
+
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=footy
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+Then run:
+
+```bash
+php artisan migrate
+php artisan db:seed --class=ColorSeeder
+php artisan storage:link
+```
+
+## Running the app
+
+For development, use two terminals:
+
+```bash
+php artisan serve
+```
+
+```bash
+npm run dev
+```
+
+Open http://localhost:5173/app/
+
+To run it without the Vite server:
+
+```bash
+npm run build
+php artisan serve
+```
+
+Open http://127.0.0.1:8000
+
+## Configuration
+
+Default dropdown choices (sizes, types, sleeves, competitions and audiences) are in `config/shirt.php`. Colors are stored in the database and managed in Settings.
+
+Uploaded images are stored in `storage/app/public/shirts` and are not tracked by Git, so back them up along with your database.
+
+## Note
+
+This app is made for personal use and has NO LOGIN PAGE. 
+
