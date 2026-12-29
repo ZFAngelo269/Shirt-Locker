@@ -1,0 +1,4 @@
+.photo{position:relative}
+.fav{position:absolute;top:8px;right:8px;width:40px;height:40px;padding:0;border-radius:99px;border:1px solid var(--line);background:rgba(255,255,255,.92);color:#7d8883;display:grid;place-items:center;cursor:pointer}
+.fav:hover{color:#d1344b}
+.fav.on{color:#d1344b;border-color:#e8a3ae}
