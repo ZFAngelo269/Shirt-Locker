@@ -87,5 +87,5 @@ Uploaded images are stored in `storage/app/public/shirts` and are not tracked by
 
 ## Note
 
-AI was used for error handling and database connection.
+AI was used for error handling, short guides, and making this README file.
 
