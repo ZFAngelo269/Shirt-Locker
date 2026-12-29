@@ -87,5 +87,5 @@ Uploaded images are stored in `storage/app/public/shirts` and are not tracked by
 
 ## Note
 
-This app is made for personal use and has NO LOGIN PAGE. 
+AI was used for error handling and database connection.
 
